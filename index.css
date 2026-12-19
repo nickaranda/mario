@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --color-paper: #F6F2EA;
+  --color-linen: #EFEAE0;
+  --color-folio: #FAF8F3;
+  --color-ink: #1C1A17;
+  --color-ink-soft: #4E4942;
+  --color-ink-muted: #6C665D;
+  --color-gallery: #181A1D;
+  --color-gallery-deep: #131517;
+  --color-bronze: #8C6823;
+  --color-bronze-dark: #6D4F18;
+  --color-brass: #C6A156;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F6F2EA;
+    color: #1C1A17;
+    font-kerning: normal;
+  }
+
+  html.dark {
+    background-color: #121316;
+    color: #F2EDE4;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
