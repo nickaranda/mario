@@ -1,0 +1,6 @@
+{
+  "name": "Estudio Jurídico Mario Femenia",
+  "description": "Estudio Jurídico Mario Femenia en Resistencia, Chaco, Argentina. Especialistas en accidentes de tránsito, ART, derecho laboral, familia y sucesiones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
